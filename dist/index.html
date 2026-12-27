@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+ <title>PeakPal · Personal record tracker</title>
+ <meta name="theme-color" content="#a4ddff">
+ <meta name="description" content="Load your barbell and watch your wolf complete every rep. Beat your best weight to hear your wolf roar and see him grow stronger.">
+ <link rel="icon" href="assets/wolf-mark.svg">
+ <link rel="preload" href="assets/manrope7.ttf" as="font" type="font/ttf" crossorigin>
+ <link rel="preload" href="assets/alps.webp" as="image">
+ <link rel="preload" href="assets/wolf.webp" as="image">
+ <link rel="preload" href="assets/weights.webp" as="image">
+ <link href="style.css" rel="stylesheet">
+ <script type="module" src="app.js"></script>
+</head>
+<body>
+ <div class="world" aria-hidden="true"><div class="mountains"></div><div id="snow"></div></div>
+ <div class="app-frame">
+  <header class="header">
+   <button class="brand" data-page="lift" aria-label="PeakPal home"><img src="assets/wolf-mark.svg" width="52" height="46" alt="">PeakPal</button>
+   <nav class="tabs" aria-label="Main">
+    <button data-page="lift" aria-current="page"><i data-icon="bar"></i>Lift</button>
+    <button data-page="history"><i data-icon="history"></i>History</button>
+    <button data-page="progress"><i data-icon="chart"></i>Progress</button>
+   </nav>
+   <div class="prefs">
+    <div class="units" role="group" aria-label="Weight unit"><button data-unit="kg" aria-pressed="true">kg</button><button data-unit="lb" aria-pressed="false">lb</button></div>
+    <button class="circle" id="settings" title="Settings" aria-label="Settings"><i data-icon="settings"></i></button>
+   </div>
+  </header>
+  <main id="lift-page">
+   <section class="instrument" aria-label="Current lift">
+    <button id="exercise" aria-label="Select exercise" aria-haspopup="dialog"><span id="current-exercise">Deadlift</span><i data-icon="down"></i></button>
+    <div class="readout">
+     <button class="circle nudge" id="subtract" aria-label="Decrease weight"><i data-icon="minus"></i></button>
+     <button id="weight" aria-label="Enter total weight" title="Enter total weight"><span id="number">140</span><span class="unit" id="weight-unit">kg</span></button>
+     <button class="circle nudge" id="add" aria-label="Increase weight"><i data-icon="plus"></i></button>
+    </div>
+    <div class="stats-line">
+     <button id="best" aria-haspopup="dialog"><i data-icon="trophy"></i><span id="personal-best"></span></button>
+     <div id="rep-status" hidden>
+      <span id="rep-text" aria-live="polite" aria-atomic="true"></span>
+      <div class="rep-track" aria-hidden="true"><div id="rep-fill"></div></div>
+     </div>
+     <button class="level" id="level" aria-label="Wolf evolution" aria-haspopup="dialog" title="Preview wolf evolution"><i data-icon="muscle"></i><span id="level-text">Level 1</span></button>
+    </div>
+   </section>
+   <section class="stage" aria-label="Interactive barbell">
+    <div class="figure" id="figure">
+     <div class="shadow"></div><div class="contact"></div><div class="feet"></div>
+     <div class="pal" id="pal">
+      <img class="wolf" src="assets/wolf.webp" draggable="false" alt="PeakPal wolf holding a loaded barbell">
+      <canvas class="wolf" role="img" hidden></canvas>
+      <div class="bar-frame"><div class="stack left"></div><div class="stack right"></div></div>
+      <button id="pal-touch" aria-label="View the weight on each side of the bar" title="View plate breakdown"></button>
+     </div>
+    </div>
+   </section>
+   <section class="dock" aria-label="Lift controls">
+    <div class="rack">
+     <div class="rack-top">
+      <h2>Plate rack</h2>
+      <span class="hint">Tap to add a pair</span>
+      <div class="spacer"></div>
+      <button class="compact" id="undo" aria-label="Undo weight change" title="Undo weight change"><i data-icon="undo"></i></button>
+      <button class="compact" id="reset" aria-label="Clear all plates" title="Clear all plates"><i data-icon="reset"></i></button>
+     </div>
+     <div id="rack-plates"></div>
+    </div>
+    <div class="log-section">
+     <div class="reps"><label for="reps">Reps</label><div class="stepper">
+       <button id="less-reps" aria-label="Decrease reps"><i data-icon="minus"></i></button>
+       <input id="reps" type="text" inputmode="numeric" maxlength="3" value="1" aria-label="Reps">
+       <button id="more-reps" aria-label="Increase reps"><i data-icon="plus"></i></button>
+     </div></div>
+     <button class="primary" id="log"><i data-icon="plus"></i>Log lift</button>
+     <div id="play-controls" hidden>
+       <button id="play-toggle" class="primary" aria-label="Pause set"><i data-icon="pause"></i>Pause</button>
+       <button id="skip-set" class="secondary" aria-label="Skip animation" title="Skip animation and keep this lift"><i data-icon="skip"></i></button>
+     </div>
+    </div>
+   </section>
+  </main>
+  <main id="other-page" hidden></main>
+ </div>
+ <div id="party" aria-hidden="true"></div>
+ <div id="toast" role="status" aria-live="polite" hidden></div>
+ <div id="error" role="alert" hidden></div>
+ <dialog id="panel" aria-labelledby="title"><div id="inner"></div></dialog>
+ <input type="file" id="backup" hidden accept="application/json,.json">
+</body>
+</html>
