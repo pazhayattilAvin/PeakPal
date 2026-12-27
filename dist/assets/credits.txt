@@ -1,0 +1,5 @@
+PeakPal assets
+
+The wolf poses are rendered from the same 3D model as the live animation. Run npm run poses from the project root to rebuild the resting poses.
+
+The Manrope font is distributed under the SIL Open Font License in license.txt.
