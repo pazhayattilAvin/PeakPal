@@ -1,0 +1,11 @@
+{
+  "name": "peakpal",
+  "version": "1.0.0",
+  "description": "A local-first lifting log with a wolf that trains alongside you.",
+  "type": "module",
+  "scripts": {
+    "test": "node tests.mjs && node check-set.mjs",
+    "test:poses": "node tests.mjs --images",
+    "poses": "node poses.mjs"
+  }
+}
