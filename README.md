@@ -2,11 +2,21 @@
 
 PeakPal is a strength training log for your browser. Load the bar in kilograms or pounds, enter your rep count, and press **Log lift**. A 3D wolf wearing a red headband performs your set, including the pauses you take during playback.
 
-![The PeakPal wolf at the start of a deadlift](dist/assets/wolf.webp)
+## Screenshots
+
+**Lift** — Choose an exercise, load the bar and set your reps.
+
+![PeakPal’s Lift screen with a 140 kg deadlift, the plate rack and rep controls](peakpal-lift.jpg)
+
+**Barbell breakdown** — Tap the barbell to see which plates go on each side.
+
+![A 20 kg bar with 25 kg, 20 kg and 15 kg plates on each side for a total of 140 kg](peakpal-barbell-breakdown.jpg)
 
 ## Personal records
 
 The first set for each exercise establishes a baseline. Beating that exercise’s heaviest weight adds one level, builds muscle, and triggers a head lift and a short roar at the end of the set. Repeating the same weight with more reps leaves the weight record unchanged. Changing units also preserves records.
+
+![The PeakPal wolf at the start of a deadlift](dist/assets/wolf.webp)
 
 - Switch between ten built-in lifts or create a custom lift and choose from eleven movements.
 - Pause, resume or skip the animation. The set is saved once when you log it.
